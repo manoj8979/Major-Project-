@@ -1,4 +1,4 @@
-const API = "http://localhost:5001/api";
+const API = "https://major-project-7qez.onrender.com/api";
 
 let isLogin = true;
 let currentUser = null;
