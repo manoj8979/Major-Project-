@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Personal Expense Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash-screen">
+<div class="splash-content">
+<i class="fas fa-wallet"></i>
+<h1>Personal Expense Tracker</h1>
+<p>Track Smart. Spend Wise. Grow Rich.</p>
+</div>
+</div>
+
+<div class="app-wrapper">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+<div class="logo">
+<i class="fas fa-wallet"></i>
+<span>Personal Expense Tracker</span>
+</div>
+
+<div class="nav-center hidden" id="navMenu">
+
+<button onclick="showSection('home')">
+Home
+</button>
+
+<button onclick="showSection('transactions')">
+Transactions
+</button>
+
+<button onclick="showSection('reports')">
+Reports
+</button>
+
+<button onclick="showSection('categories')">
+Categories
+</button>
+
+</div>
+
+<div class="nav-actions">
+
+<span id="userWelcome"
+class="hidden user-pill">
+Hi User
+</span>
+
+<button class="theme-btn"
+onclick="toggleTheme()">
+<i class="fas fa-moon"></i>
+</button>
+
+<button id="loginBtn"
+onclick="showLogin()">
+Login
+</button>
+
+<button id="logoutBtn"
+class="hidden"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</nav>
+
+<!-- GUEST HERO -->
+<main class="main-center" id="guestSection">
+
+<div class="hero-box">
+
+<h1>Manage Your Money Smartly</h1>
+
+<p>
+Track expenses, reports, categories and savings beautifully.
+</p>
+
+<div class="hero-buttons">
+
+<button onclick="showLogin()">
+Login
+</button>
+
+<button class="outline-btn"
+onclick="showRegister()">
+Register
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+<!-- DASHBOARD -->
+<section id="dashboardSection"
+class="hidden dashboard-wrap">
+
+<!-- STATS -->
+<div class="stats-grid">
+
+<div class="card stat-card">
+<h3>Total Balance</h3>
+<p id="balance">₹0</p>
+</div>
+
+<div class="card stat-card income">
+<h3>Total Income</h3>
+<p id="income">₹0</p>
+</div>
+
+<div class="card stat-card expense">
+<h3>Total Expense</h3>
+<p id="expense">₹0</p>
+</div>
+
+<div class="card stat-card">
+<h3>Total Records</h3>
+<p id="count">0</p>
+</div>
+
+</div>
+
+<!-- MAIN GRID -->
+<div class="dashboard-grid">
+
+<!-- TRANSACTION -->
+<div class="card big-card">
+
+<h2>Add Transaction</h2>
+
+<select id="type">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+
+<input
+id="amount"
+type="number"
+placeholder="Amount">
+
+<select id="category">
+<option value="">Select Category</option>
+</select>
+
+<input
+id="description"
+placeholder="Description">
+
+<input
+id="date"
+type="date">
+
+<button onclick="addTransaction()">
+Save Transaction
+</button>
+
+</div>
+
+<!-- CATEGORY -->
+<div class="card big-card">
+
+<h2>Manage Categories</h2>
+
+<input
+id="newCategory"
+placeholder="Enter New Category">
+
+<button onclick="addCategory()">
+Add Category
+</button>
+
+<div id="categoryList"></div>
+
+</div>
+
+<!-- INSIGHT -->
+<div class="card big-card">
+
+<h2>AI Insight</h2>
+
+<div id="insightBox">
+Your financial insights will appear here.
+</div>
+
+<div class="quick-buttons">
+
+<button onclick="downloadPDF()">
+Download PDF Report
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SEARCH -->
+<div class="card">
+
+<h2>Search Transactions</h2>
+
+<input
+id="search"
+placeholder="Search category..."
+onkeyup="renderTransactions()">
+
+</div>
+
+<!-- TABLE -->
+<div class="card">
+
+<h2>All Transactions</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Type</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- CHARTS -->
+<div class="dashboard-grid">
+
+<div class="card">
+<h2>Expense Chart</h2>
+<canvas id="pieChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Monthly Trend</h2>
+<canvas id="lineChart"></canvas>
+</div>
+
+</div>
+
+</section>
+
+<!-- AUTH MODAL -->
+<div class="modal hidden"
+id="authModal">
+
+<div class="modal-box">
+
+<button class="close-btn"
+onclick="closeModal()">×</button>
+
+<h2 id="modalTitle">
+Login
+</h2>
+
+<input
+id="fullName"
+class="hidden"
+placeholder="Full Name">
+
+<input
+id="email"
+type="email"
+placeholder="Email">
+
+<input
+id="password"
+type="password"
+placeholder="Password">
+
+<input
+id="otp"
+class="hidden"
+placeholder="Enter OTP">
+
+<button
+id="otpBtn"
+class="hidden"
+onclick="sendOTP()">
+Send OTP
+</button>
+
+<button
+id="submitBtn"
+onclick="submitAuth()">
+Login
+</button>
+
+<p id="switchText">
+Don't have account?
+<span onclick="showRegister()">
+Register
+</span>
+</p>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<h2>Manoj Rajput</h2>
+
+<p>Built with ❤️ | Personal Expense Tracker</p>
+
+<div class="socials">
+
+<a target="_blank"
+href="https://www.facebook.com/share/16ynfm1oDc/">
+<i class="fab fa-facebook"></i>
+</a>
+
+<a target="_blank"
+href="https://www.linkedin.com/in/manoj-rajput-446614270">
+<i class="fab fa-linkedin"></i>
+</a>
+
+<a target="_blank"
+href="https://github.com/manoj8979">
+<i class="fab fa-github"></i>
+</a>
+
+</div>
+
+<p>© 2026 Manoj Rajput</p>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
